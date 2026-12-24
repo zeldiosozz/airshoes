@@ -1,0 +1,57 @@
+.bv-horizontal-gallery { width: 100%; max-width: 548px; margin-inline: auto; }
+.bv-gallery-viewport {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.bv-gallery-viewport::-webkit-scrollbar, .bv-gallery-thumbnails::-webkit-scrollbar { display: none; }
+.bv-gallery-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; }
+.bv-gallery-slide > button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #eee;
+  background: #f8f8f8;
+  cursor: zoom-in;
+}
+.bv-gallery-slide img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.bv-gallery-viewport.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.bv-gallery-viewport.is-dragging button { cursor: grabbing; }
+.bv-gallery-navigation { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.bv-gallery-navigation > button {
+  flex: 0 0 36px;
+  height: 36px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  font-size: 25px;
+  line-height: 1;
+}
+.bv-gallery-thumbnails { display: flex; gap: 7px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.bv-gallery-thumbnails button { flex: 0 0 58px; aspect-ratio: 1; border: 1px solid #ddd; opacity: .65; }
+.bv-gallery-thumbnails button.is-active { border: 2px solid #121212; opacity: 1; }
+.bv-gallery-thumbnails img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bovant .bv-gallery-count { margin-top: 4px; color: #666; font-size: 12px; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bv-gallery-slide img {
+    transform: translateX(var(--bv-slide-shift, 0%)) scale(var(--bv-slide-scale, 1));
+    opacity: var(--bv-slide-opacity, 1);
+    will-change: transform, opacity;
+  }
+  .bv-gallery-thumbnails button { transition: opacity .25s ease, border-color .25s ease; }
+  .bv-zoom-image { animation: bv-zoom-photo-in .35s ease-out both; }
+  .bv-zoom-image.is-previous { animation-name: bv-zoom-photo-back; }
+  @keyframes bv-zoom-photo-in { from { opacity: .4; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+  @keyframes bv-zoom-photo-back { from { opacity: .4; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+}
+
+@media (max-width: 749px) {
+  .bv-horizontal-gallery { max-width: none; }
+  .bv-gallery-navigation { padding-inline: 15px; }
+  .bv-gallery-thumbnails button { flex-basis: 48px; }
+}
