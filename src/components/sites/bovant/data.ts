@@ -17,7 +17,7 @@ export const collections = [
 ];
 
 export const socials = [
-  { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/profile.php?id=100087893277430" },
-  { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/bovant1?igsh=MTYzYjNpdzFoeGVjcQ==" },
-  { name: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@shopbovantt" },
+  { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/" },
+  { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/" },
+  { name: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/" },
 ] as const;
